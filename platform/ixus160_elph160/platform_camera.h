@@ -79,6 +79,7 @@
     #define CAM_ALT_BUTTON_OPTIONS          { KEY_PLAYBACK, KEY_HELP }
 
     #define DRAW_ON_ACTIVE_BITMAP_BUFFER_ONLY
+    #define CAM_DRAW_BOTH_BITMAP_BUFFERS    // draw into both buffers, otherwise menus flicker (tested on 1.00a)
 
     #define CAM_DISABLE_RAW_IN_LOW_LIGHT_MODE   1   // For cameras with 'low light' mode that does not work with raw define this
 

@@ -63,7 +63,14 @@ static void draw_pixel_std(unsigned int offset, color cl)
 #ifndef THUMB_FW
     // drawing on 8bpp paletted overlay
 #ifdef DRAW_ON_ACTIVE_BITMAP_BUFFER_ONLY
+#ifdef CAM_DRAW_BOTH_BITMAP_BUFFERS
+    // The firmware flips between both bitmap buffers. Drawing only into the
+    // active one leaves the previous frame in the other, so menus flicker
+    // between the old and the new state.
+    bitmap_buffer[0][offset] = bitmap_buffer[1][offset] = cl;
+#else
     bitmap_buffer[active_bitmap_buffer][offset] = cl;
+#endif
 #else
     frame_buffer[0][offset] = frame_buffer[1][offset] = cl;
 #endif
